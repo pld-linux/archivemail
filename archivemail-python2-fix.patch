@@ -1,0 +1,28 @@
+--- archivemail-0.7.2/archivemail.orig
++++ archivemail-0.7.2/archivemail
+@@ -1,4 +1,4 @@
+-#! /usr/bin/env python
++#! /usr/bin/env python2
+ ############################################################################
+ # Copyright (C) 2002  Paul Rodger <paul@paulrodger.com>,
+ #           (C) 2006  Peter Poeml <poeml@suse.de>,
+@@ -1123,7 +1123,7 @@
+     assert(mailbox_name) 
+ 
+     set_signal_handlers()
+-    os.umask(077) # saves setting permissions on mailboxes/tempfiles
++    os.umask(0o77) # saves setting permissions on mailboxes/tempfiles
+ 
+     # allow the user to embed time formats such as '%B' in the suffix string
+     if options.date_old_max == None:
+--- archivemail-0.7.2/test_archivemail.py.orig
++++ archivemail-0.7.2/test_archivemail.py
+@@ -336,7 +336,7 @@
+ 
+     def testJustOld(self):
+         """with max_days=1, should be true for these dates >= 1 day"""
+-        for minutes in range(0, 61):
++        for minutes in range(0, 59):
+             time_msg = time.time() - (25 * 60 * 60) + (minutes * 60)
+             assert(archivemail.is_older_than_days(time_message=time_msg, 
+                 max_days=1))

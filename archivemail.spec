@@ -6,7 +6,7 @@ Summary:	Archive and compress old email
 Summary(pl.UTF-8):	Archiwizowanie starej poczty
 Name:		archivemail
 Version:	0.7.2
-Release:	3
+Release:	4
 License:	GPL
 Group:		Applications/Mail
 Source0:	http://dl.sourceforge.net/archivemail/%{name}-%{version}.tar.gz
@@ -18,6 +18,7 @@ Patch3:		%{name}-preserve-symlinks.patch
 Patch4:		%{name}-add-prefix-switch.patch
 Patch5:		%{name}-add-archive-all-switch.patch
 Patch6:		%{name}-relax-timestamps-test.patch
+Patch7:		%{name}-python2-fix.patch
 URL:		http://archivemail.sourceforge.net/
 BuildRequires:	rpmbuild(macros) >= 1.710
 BuildRequires:	python-devel >= 2.0
@@ -68,6 +69,7 @@ skrzynek pocztowych: IMAP, Maildir, MH oraz mbox.
 %patch -P4 -p1
 %patch -P5 -p1
 %patch -P6 -p1
+%patch -P7 -p1
 
 %{__sed} -i -e 's,man/man1,%{_mandir}/man1,' setup.py
 
