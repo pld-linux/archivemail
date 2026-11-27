@@ -5,20 +5,14 @@
 Summary:	Archive and compress old email
 Summary(pl.UTF-8):	Archiwizowanie starej poczty
 Name:		archivemail
-Version:	0.7.2
-Release:	4
+Version:	0.9.0
+Release:	1
 License:	GPL
 Group:		Applications/Mail
-Source0:	http://dl.sourceforge.net/archivemail/%{name}-%{version}.tar.gz
-# Source0-md5:	e444424688e6ec063e829176e4eb62e2
-Patch0:		%{name}-add-archive-name-switch.patch
-Patch1:		%{name}-empty-mailbox-objects-fix.patch
-Patch2:		%{name}-fix-path-in-example.patch
-Patch3:		%{name}-preserve-symlinks.patch
-Patch4:		%{name}-add-prefix-switch.patch
-Patch5:		%{name}-add-archive-all-switch.patch
-Patch6:		%{name}-relax-timestamps-test.patch
-Patch7:		%{name}-python2-fix.patch
+Source0:	https://downloads.sourceforge.net/archivemail/%{name}-%{version}.tar.gz
+# Source0-md5:	ee36b3e8451ec563ae9338f3dd75e3f6
+Patch0:		%{name}-fix-path-in-example.patch
+Patch1:		%{name}-relax-timestamps-test.patch
 URL:		http://archivemail.sourceforge.net/
 BuildRequires:	rpmbuild(macros) >= 1.710
 BuildRequires:	python-devel >= 2.0
@@ -64,21 +58,15 @@ skrzynek pocztowych: IMAP, Maildir, MH oraz mbox.
 %setup -q
 %patch -P0 -p1
 %patch -P1 -p1
-%patch -P2 -p1
-%patch -P3 -p1
-%patch -P4 -p1
-%patch -P5 -p1
-%patch -P6 -p1
-%patch -P7 -p1
 
-%{__sed} -i -e 's,man/man1,%{_mandir}/man1,' setup.py
+%{__sed} -i -e '1s,/usr/bin/env python,/usr/bin/env python2,' archivemail
 
 %build
 %py_build
 
 %if %{with tests}
 ln -sf archivemail archivemail.py
-%{__python} test_archivemail.py
+%{__python} test_archivemail
 %endif
 
 %install
